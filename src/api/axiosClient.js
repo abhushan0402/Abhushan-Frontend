@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { useAuthStore } from '../store/authStore'
+import { normalizeMediaUrls } from '../utils/mediaUrl'
 
 const axiosClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -55,7 +56,13 @@ axiosClient.interceptors.request.use((config) => {
 })
 
 axiosClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // Rewrite stale S3 / localhost image URLs to the Hostinger media server.
+    if (response.data && typeof response.data === 'object' && !(response.data instanceof Blob)) {
+      response.data = normalizeMediaUrls(response.data)
+    }
+    return response
+  },
   async (error) => {
     const status = error?.response?.status
     const config = error?.config
