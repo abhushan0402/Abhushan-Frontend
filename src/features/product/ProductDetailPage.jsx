@@ -290,7 +290,7 @@ export default function ProductDetailPage() {
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.15 }}
               >
-                {inStock ? 'Buy Now' : 'Out of Stock'}
+                {!inStock ? 'Out of Stock' : product.metalType === 'gold' ? 'Enquiry on WhatsApp' : 'Buy Now'}
               </MotionButton>
             </Box>
 
